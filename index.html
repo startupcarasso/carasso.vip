@@ -6,25 +6,69 @@
     <title>Carasso Technologies | Premium Server Monitoring</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-900 text-white font-sans antialiased">
-    <div class="min-h-screen flex flex-col items-center justify-center text-center p-6">
-        <h1 class="text-5xl font-bold mb-4 text-blue-500">Carasso Technologies</h1>
-        <p class="text-xl mb-8 text-gray-400 max-w-2xl">
-            Take full control of your game servers. Real-time monitoring, Discord integration, and advanced automations for serious community owners.
+<body class="bg-gray-950 text-white font-sans antialiased selection:bg-blue-500 selection:text-white">
+    
+    <nav class="w-full border-b border-gray-800 bg-gray-900/50 backdrop-blur-md p-4 flex justify-between items-center px-8">
+        <div class="font-bold text-xl tracking-wider text-blue-500">CT.</div>
+        <div class="text-sm text-gray-400">System Status: <span class="text-green-400 font-mono">100% Online</span></div>
+    </nav>
+
+    <div class="min-h-screen flex flex-col items-center justify-center text-center p-6 mt-[-60px]">
+        
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-600">
+            Automate Your Server.
+        </h1>
+        <p class="text-xl mb-10 text-gray-400 max-w-2xl">
+            Enterprise-grade monitoring, real-time Discord integrations, and advanced logic control for serious community managers.
         </p>
-        <div class="bg-gray-800 p-8 rounded-lg shadow-lg max-w-md w-full border border-gray-700">
-            <h2 class="text-2xl font-semibold mb-4">Premium Plan</h2>
-            <p class="text-4xl font-bold mb-6">$5<span class="text-lg text-gray-400">/mo</span></p>
-            <ul class="text-left mb-6 space-y-2 text-gray-300">
-                <li>✅ 24/7 Server Uptime Monitoring</li>
-                <li>✅ Instant Discord Alerts</li>
-                <li>✅ Automated Logic Control</li>
-                <li>✅ Priority Support & Updates</li>
+
+        <div class="bg-black border border-gray-800 rounded-lg p-5 font-mono text-xs md:text-sm text-green-400 mb-10 text-left max-w-2xl w-full shadow-2xl">
+            <div class="flex space-x-2 mb-3">
+                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+            </div>
+            > SYSTEM INITIALIZED...<br>
+            > CONNECTING TO SECURE WEBSOCKETS... <span class="text-white">[OK]</span><br>
+            > AWAITING DISCORD ROLE VERIFICATION... <span class="text-white">[STANDBY]</span><br>
+            <span class="animate-pulse">> _</span>
+        </div>
+
+        <div class="bg-gray-900/80 p-8 rounded-2xl shadow-xl max-w-md w-full border border-gray-800 relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-blue-600 text-xs font-bold px-3 py-1 rounded-bl-lg">PRO</div>
+            <h2 class="text-2xl font-semibold mb-2">Premium Access</h2>
+            <p class="text-5xl font-bold mb-6">$5<span class="text-xl text-gray-500 font-normal">/mo</span></p>
+            <ul class="text-left mb-8 space-y-3 text-gray-300">
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    24/7 WebSocket Monitoring
+                </li>
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Discord Role Synchronization
+                </li>
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Custom Automated Triggers
+                </li>
+                <li class="flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Priority Support
+                </li>
             </ul>
-            <a href="https://www.patreon.com/cw/CarassoTechnologies" class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded transition duration-200">
-                Get Premium Now
+            <a href="https://www.patreon.com/cw/CarassoTechnologies" class="block w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-4 px-4 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg">
+                Secure Your Server
             </a>
         </div>
     </div>
+
+    <footer class="w-full border-t border-gray-800 bg-gray-900 text-center py-6 text-sm text-gray-600">
+        <p>&copy; 2026 Carasso Technologies. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <a href="#" class="hover:text-gray-400 transition">Terms of Service</a>
+            <a href="#" class="hover:text-gray-400 transition">Privacy Policy</a>
+            <a href="#" class="hover:text-gray-400 transition">API Documentation</a>
+        </div>
+    </footer>
 </body>
 </html>
