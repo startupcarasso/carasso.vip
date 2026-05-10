@@ -3,72 +3,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carasso Technologies | Premium Server Monitoring</title>
+    <title>Our Family | Memories & History</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#fdf8f0',
+                            100: '#f9eddc',
+                            200: '#f2d7b4',
+                            300: '#e9bc84',
+                            400: '#df9a52',
+                            500: '#d78132',
+                            600: '#c96a27',
+                            700: '#a75122',
+                            800: '#864122',
+                            900: '#6d371e',
+                        },
+                        forest: {
+                            50: '#f3f6f3',
+                            100: '#e3e9e3',
+                            200: '#c7d4c8',
+                            300: '#a1b6a3',
+                            400: '#76937a',
+                            500: '#56775b',
+                            600: '#425e47',
+                            700: '#364c3a',
+                            800: '#2d3e31',
+                            900: '#263429',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-gray-950 text-white font-sans antialiased selection:bg-blue-500 selection:text-white">
-    
-    <nav class="w-full border-b border-gray-800 bg-gray-900/50 backdrop-blur-md p-4 flex justify-between items-center px-8">
-        <div class="font-bold text-xl tracking-wider text-blue-500">CT.</div>
-        <div class="text-sm text-gray-400">System Status: <span class="text-green-400 font-mono">100% Online</span></div>
+<body class="bg-warm-50 text-gray-800 font-sans">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-warm-200 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <a href="#home" class="font-playfair text-2xl font-bold text-forest-700 hover:text-forest-600 transition">
+                Our Family
+            </a>
+            <button id="mobile-menu-btn" class="sm:hidden p-2 text-gray-600 hover:text-forest-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            <div id="nav-links" class="hidden sm:flex items-center gap-6 text-sm font-medium">
+                <a href="#home" class="nav-link text-gray-600 hover:text-forest-700 transition">Home</a>
+                <a href="#memories" class="nav-link text-gray-600 hover:text-forest-700 transition">Memories</a>
+                <a href="#timeline" class="nav-link text-gray-600 hover:text-forest-700 transition">Timeline</a>
+                <a href="#family" class="nav-link text-gray-600 hover:text-forest-700 transition">Family</a>
+                <button onclick="openAddMemoryModal()" class="bg-forest-600 hover:bg-forest-700 text-white px-4 py-2 rounded-lg transition text-sm">
+                    + Add Memory
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden sm:hidden border-t border-warm-200 bg-white px-4 py-3 space-y-2">
+            <a href="#home" class="block py-2 text-gray-600 hover:text-forest-700 transition">Home</a>
+            <a href="#memories" class="block py-2 text-gray-600 hover:text-forest-700 transition">Memories</a>
+            <a href="#timeline" class="block py-2 text-gray-600 hover:text-forest-700 transition">Timeline</a>
+            <a href="#family" class="block py-2 text-gray-600 hover:text-forest-700 transition">Family</a>
+            <button onclick="openAddMemoryModal()" class="w-full bg-forest-600 hover:bg-forest-700 text-white px-4 py-2 rounded-lg transition text-sm mt-2">
+                + Add Memory
+            </button>
+        </div>
     </nav>
 
-    <div class="min-h-screen flex flex-col items-center justify-center text-center p-6 mt-[-60px]">
-        
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-600">
-            Automate Your Server.
-        </h1>
-        <p class="text-xl mb-10 text-gray-400 max-w-2xl">
-            Enterprise-grade monitoring, real-time Discord integrations, and advanced logic control for serious community managers.
-        </p>
-
-        <div class="bg-black border border-gray-800 rounded-lg p-5 font-mono text-xs md:text-sm text-green-400 mb-10 text-left max-w-2xl w-full shadow-2xl">
-            <div class="flex space-x-2 mb-3">
-                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
-                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-            </div>
-            > SYSTEM INITIALIZED...<br>
-            > CONNECTING TO SECURE WEBSOCKETS... <span class="text-white">[OK]</span><br>
-            > AWAITING DISCORD ROLE VERIFICATION... <span class="text-white">[STANDBY]</span><br>
-            <span class="animate-pulse">> _</span>
+    <!-- Hero / Home Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-forest-100 via-warm-50 to-warm-100"></div>
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-forest-300 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-warm-300 rounded-full blur-3xl"></div>
         </div>
+        <div class="relative text-center px-6 max-w-3xl mx-auto pt-20">
+            <div class="mb-6 inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-forest-700 border border-forest-200">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/></svg>
+                Preserving our story, together
+            </div>
+            <h1 class="font-playfair text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                Our Family<br>
+                <span class="text-forest-600">Memories</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-xl mx-auto leading-relaxed">
+                A place to cherish our moments, celebrate our history, and keep our family story alive for generations to come.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#memories" class="bg-forest-600 hover:bg-forest-700 text-white px-8 py-3 rounded-xl font-medium transition transform hover:scale-105 shadow-lg shadow-forest-600/20">
+                    Browse Memories
+                </a>
+                <button onclick="openAddMemoryModal()" class="bg-white hover:bg-warm-100 text-forest-700 px-8 py-3 rounded-xl font-medium transition border border-forest-200 transform hover:scale-105">
+                    Share a Memory
+                </button>
+            </div>
 
-        <div class="bg-gray-900/80 p-8 rounded-2xl shadow-xl max-w-md w-full border border-gray-800 relative overflow-hidden">
-            <div class="absolute top-0 right-0 bg-blue-600 text-xs font-bold px-3 py-1 rounded-bl-lg">PRO</div>
-            <h2 class="text-2xl font-semibold mb-2">Premium Access</h2>
-            <p class="text-5xl font-bold mb-6">$5<span class="text-xl text-gray-500 font-normal">/mo</span></p>
-            <ul class="text-left mb-8 space-y-3 text-gray-300">
-                <li class="flex items-center">
-                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                    24/7 WebSocket Monitoring
-                </li>
-                <li class="flex items-center">
-                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                    Discord Role Synchronization
-                </li>
-                <li class="flex items-center">
-                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                    Custom Automated Triggers
-                </li>
-                <li class="flex items-center">
-                    <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                    Priority Support
-                </li>
-            </ul>
-            <a href="https://www.patreon.com/cw/CarassoTechnologies" class="block w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-4 px-4 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg">
-                Secure Your Server
-            </a>
+            <div class="mt-16 grid grid-cols-3 gap-6 max-w-md mx-auto">
+                <div class="text-center">
+                    <div id="stat-memories" class="text-3xl font-bold text-forest-700">0</div>
+                    <div class="text-sm text-gray-500 mt-1">Memories</div>
+                </div>
+                <div class="text-center">
+                    <div id="stat-events" class="text-3xl font-bold text-forest-700">0</div>
+                    <div class="text-sm text-gray-500 mt-1">Milestones</div>
+                </div>
+                <div class="text-center">
+                    <div id="stat-members" class="text-3xl font-bold text-forest-700">0</div>
+                    <div class="text-sm text-gray-500 mt-1">Members</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memories" class="py-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Our Memories</h2>
+                <p class="text-gray-500 max-w-lg mx-auto">Every moment tells a part of our story. Browse through the cherished memories shared by the family.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 justify-center mb-8">
+                <button onclick="filterMemories('all')" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition" data-filter="all">All</button>
+                <button onclick="filterMemories('celebration')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition" data-filter="celebration">Celebrations</button>
+                <button onclick="filterMemories('vacation')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition" data-filter="vacation">Vacations</button>
+                <button onclick="filterMemories('milestone')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition" data-filter="milestone">Milestones</button>
+                <button onclick="filterMemories('everyday')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition" data-filter="everyday">Everyday</button>
+            </div>
+
+            <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Memories populated by JS -->
+            </div>
+
+            <div id="no-memories" class="hidden text-center py-16">
+                <div class="text-6xl mb-4">📸</div>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">No memories yet</h3>
+                <p class="text-gray-500 mb-6">Start building your family's collection by adding the first memory!</p>
+                <button onclick="openAddMemoryModal()" class="bg-forest-600 hover:bg-forest-700 text-white px-6 py-3 rounded-xl font-medium transition">
+                    Add Your First Memory
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 px-4 sm:px-6 bg-gradient-to-b from-forest-50 to-warm-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Family Timeline</h2>
+                <p class="text-gray-500 max-w-lg mx-auto">The milestones and events that shaped our family through the years.</p>
+            </div>
+
+            <div id="timeline-container" class="relative">
+                <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-forest-200 transform sm:-translate-x-1/2"></div>
+                <!-- Timeline events populated by JS -->
+            </div>
+
+            <div id="no-timeline" class="hidden text-center py-16">
+                <div class="text-6xl mb-4">📅</div>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">No events yet</h3>
+                <p class="text-gray-500 mb-6">Add milestones and important events to your family timeline!</p>
+                <button onclick="openAddEventModal()" class="bg-forest-600 hover:bg-forest-700 text-white px-6 py-3 rounded-xl font-medium transition">
+                    Add First Event
+                </button>
+            </div>
+
+            <div class="text-center mt-10">
+                <button onclick="openAddEventModal()" class="bg-white hover:bg-warm-100 text-forest-700 px-6 py-3 rounded-xl font-medium transition border border-forest-200">
+                    + Add Event
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Members Section -->
+    <section id="family" class="py-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Our Family</h2>
+                <p class="text-gray-500 max-w-lg mx-auto">The people who make our family special. Each one a vital part of our story.</p>
+            </div>
+
+            <div id="family-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Family members populated by JS -->
+            </div>
+
+            <div id="no-family" class="hidden text-center py-16">
+                <div class="text-6xl mb-4">👨‍👩‍👧‍👦</div>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">No family members added</h3>
+                <p class="text-gray-500 mb-6">Start by adding family members to build your family page!</p>
+                <button onclick="openAddMemberModal()" class="bg-forest-600 hover:bg-forest-700 text-white px-6 py-3 rounded-xl font-medium transition">
+                    Add First Member
+                </button>
+            </div>
+
+            <div class="text-center mt-10">
+                <button onclick="openAddMemberModal()" class="bg-white hover:bg-warm-100 text-forest-700 px-6 py-3 rounded-xl font-medium transition border border-forest-200">
+                    + Add Family Member
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-800 text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h3 class="font-playfair text-2xl font-bold mb-2">Our Family</h3>
+            <p class="text-forest-300 text-sm mb-6">Keeping our memories alive, one story at a time.</p>
+            <div class="flex justify-center gap-6 text-sm text-forest-400">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#memories" class="hover:text-white transition">Memories</a>
+                <a href="#timeline" class="hover:text-white transition">Timeline</a>
+                <a href="#family" class="hover:text-white transition">Family</a>
+            </div>
+            <div class="mt-8 pt-6 border-t border-forest-700 text-forest-500 text-xs">
+                Made with love for our family &hearts;
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Memory Modal -->
+    <div id="add-memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('add-memory-modal')"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
+            <button onclick="closeModal('add-memory-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <h3 class="font-playfair text-2xl font-bold text-gray-900 mb-6">Add a Memory</h3>
+            <form id="memory-form" onsubmit="handleAddMemory(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                    <input type="text" name="title" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., Summer BBQ 2024">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date *</label>
+                    <input type="date" name="date" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                    <select name="category" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition">
+                        <option value="everyday">Everyday</option>
+                        <option value="celebration">Celebration</option>
+                        <option value="vacation">Vacation</option>
+                        <option value="milestone">Milestone</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description *</label>
+                    <textarea name="description" rows="3" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition resize-none" placeholder="Tell the story behind this memory..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo</label>
+                    <input type="file" name="photo" accept="image/*" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-forest-50 file:text-forest-700 hover:file:bg-forest-100">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Who was there?</label>
+                    <input type="text" name="people" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., Mom, Dad, Sarah, Ahmed">
+                </div>
+                <button type="submit" class="w-full bg-forest-600 hover:bg-forest-700 text-white py-3 rounded-xl font-medium transition mt-2">
+                    Save Memory
+                </button>
+            </form>
         </div>
     </div>
 
-    <footer class="w-full border-t border-gray-800 bg-gray-900 text-center py-6 text-sm text-gray-600">
-        <p>&copy; 2026 Carasso Technologies. All rights reserved.</p>
-        <div class="mt-2 space-x-4">
-            <a href="#" class="hover:text-gray-400 transition">Terms of Service</a>
-            <a href="#" class="hover:text-gray-400 transition">Privacy Policy</a>
-            <a href="#" class="hover:text-gray-400 transition">API Documentation</a>
+    <!-- Add Timeline Event Modal -->
+    <div id="add-event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('add-event-modal')"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
+            <button onclick="closeModal('add-event-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <h3 class="font-playfair text-2xl font-bold text-gray-900 mb-6">Add Timeline Event</h3>
+            <form id="event-form" onsubmit="handleAddEvent(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Event Title *</label>
+                    <input type="text" name="title" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., Grandma & Grandpa's Wedding">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Year *</label>
+                    <input type="number" name="year" required min="1900" max="2100" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., 1995">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description *</label>
+                    <textarea name="description" rows="3" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition resize-none" placeholder="What happened and why it matters..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Icon</label>
+                    <div class="flex flex-wrap gap-2" id="icon-picker">
+                        <button type="button" onclick="selectIcon(this, '💒')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">💒</button>
+                        <button type="button" onclick="selectIcon(this, '👶')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">👶</button>
+                        <button type="button" onclick="selectIcon(this, '🎓')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">🎓</button>
+                        <button type="button" onclick="selectIcon(this, '🏠')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">🏠</button>
+                        <button type="button" onclick="selectIcon(this, '✈️')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">✈️</button>
+                        <button type="button" onclick="selectIcon(this, '🎉')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">🎉</button>
+                        <button type="button" onclick="selectIcon(this, '💼')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">💼</button>
+                        <button type="button" onclick="selectIcon(this, '⭐')" class="icon-option p-2 rounded-lg border-2 border-transparent hover:border-forest-300 text-2xl transition">⭐</button>
+                    </div>
+                    <input type="hidden" name="icon" value="⭐">
+                </div>
+                <button type="submit" class="w-full bg-forest-600 hover:bg-forest-700 text-white py-3 rounded-xl font-medium transition mt-2">
+                    Save Event
+                </button>
+            </form>
         </div>
-    </footer>
+    </div>
+
+    <!-- Add Family Member Modal -->
+    <div id="add-member-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('add-member-modal')"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8">
+            <button onclick="closeModal('add-member-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <h3 class="font-playfair text-2xl font-bold text-gray-900 mb-6">Add Family Member</h3>
+            <form id="member-form" onsubmit="handleAddMember(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+                    <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., Sarah">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Role / Relation</label>
+                    <input type="text" name="role" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., Daughter, Grandmother, Uncle">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo</label>
+                    <input type="file" name="photo" accept="image/*" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-forest-50 file:text-forest-700 hover:file:bg-forest-100">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Favorite Quote or Fun Fact</label>
+                    <input type="text" name="quote" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-forest-500 focus:border-forest-500 outline-none transition" placeholder="e.g., Always the first to laugh">
+                </div>
+                <button type="submit" class="w-full bg-forest-600 hover:bg-forest-700 text-white py-3 rounded-xl font-medium transition mt-2">
+                    Add Member
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Memory Modal -->
+    <div id="view-memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('view-memory-modal')"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('view-memory-modal')" class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm text-gray-500 hover:text-gray-700 rounded-full p-1.5 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="view-memory-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div class="bg-forest-700 text-white px-6 py-3 rounded-xl shadow-lg flex items-center gap-3">
+            <svg class="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toast-message">Saved!</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
