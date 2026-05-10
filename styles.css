@@ -1,0 +1,148 @@
+/* Font families */
+.font-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f9eddc;
+}
+::-webkit-scrollbar-thumb {
+    background: #a1b6a3;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #76937a;
+}
+
+/* Filter buttons */
+.filter-btn {
+    background: white;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+}
+.filter-btn:hover {
+    background: #f3f6f3;
+    color: #364c3a;
+    border-color: #c7d4c8;
+}
+.filter-btn.active {
+    background: #425e47;
+    color: white;
+    border-color: #425e47;
+}
+
+/* Memory card animations */
+.memory-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.memory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Timeline animations */
+.timeline-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Category badge colors */
+.badge-celebration {
+    background: #fef3c7;
+    color: #92400e;
+}
+.badge-vacation {
+    background: #dbeafe;
+    color: #1e40af;
+}
+.badge-milestone {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+.badge-everyday {
+    background: #e3e9e3;
+    color: #364c3a;
+}
+
+/* Memory card image placeholder gradient */
+.memory-placeholder {
+    background: linear-gradient(135deg, #e3e9e3 0%, #f2d7b4 100%);
+}
+
+/* Member card avatar placeholder */
+.avatar-placeholder {
+    background: linear-gradient(135deg, #c7d4c8 0%, #e9bc84 100%);
+}
+
+/* Icon picker selection */
+.icon-option.selected {
+    border-color: #425e47;
+    background: #f3f6f3;
+}
+
+/* Fade-in animation for grid items */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fadeInUp {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+/* Modal open state */
+.modal-open {
+    display: flex !important;
+}
+
+/* Photo in memory card */
+.memory-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Photo in view modal */
+.view-memory-photo {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 1rem 1rem 0 0;
+}
+
+/* Member photo */
+.member-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Delete button */
+.delete-btn {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.memory-card:hover .delete-btn,
+.member-card:hover .delete-btn,
+.timeline-item:hover .delete-btn {
+    opacity: 1;
+}
